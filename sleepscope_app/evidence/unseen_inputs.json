@@ -1,0 +1,96 @@
+[
+  {
+    "file": "alpha_eyes_closed_256hz.edf",
+    "source": "Hand-built: 10 Hz alpha, EDF 256 Hz, channel Fp1-A2",
+    "fs": 256,
+    "channel": "",
+    "expected": "Wake (relaxed, eyes closed)",
+    "filtered": false,
+    "status": 200,
+    "main_stage": "Wake",
+    "confidence": 0.8742961406707763,
+    "stage_percent": {
+      "N1": 0.0,
+      "N2": 0.0,
+      "N3": 0.0,
+      "REM": 0.0,
+      "Wake": 100.0
+    },
+    "uncertain_percent": 0.0,
+    "steps": [
+      "resampled 256 Hz -> 100 Hz",
+      "band-pass 0.5-35 Hz",
+      "10 epochs of 30 s; 0 artefact epochs skipped"
+    ]
+  },
+  {
+    "file": "slow_waves_200hz_unfiltered.csv",
+    "source": "Hand-built: 1 Hz waves + drift + 50 Hz hum, 200 Hz",
+    "fs": 200,
+    "channel": "",
+    "expected": "N3 (deep sleep)",
+    "filtered": false,
+    "status": 200,
+    "main_stage": "N3",
+    "confidence": 0.8743818759918213,
+    "stage_percent": {
+      "N1": 0.0,
+      "N2": 0.0,
+      "N3": 100.0,
+      "REM": 0.0,
+      "Wake": 0.0
+    },
+    "uncertain_percent": 0.0,
+    "steps": [
+      "resampled 200 Hz -> 100 Hz",
+      "band-pass 0.5-35 Hz",
+      "10 epochs of 30 s; 0 artefact epochs skipped"
+    ]
+  },
+  {
+    "file": "theta_spindles_100hz.npy",
+    "source": "Hand-built: theta + 13 Hz spindles, 100 Hz",
+    "fs": 100,
+    "channel": "",
+    "expected": "N2 (spindles)",
+    "filtered": false,
+    "status": 200,
+    "main_stage": "REM",
+    "confidence": 0.9895457029342651,
+    "stage_percent": {
+      "N1": 0.0,
+      "N2": 0.0,
+      "N3": 0.0,
+      "REM": 100.0,
+      "Wake": 0.0
+    },
+    "uncertain_percent": 0.0,
+    "steps": [
+      "band-pass 0.5-35 Hz",
+      "10 epochs of 30 s; 0 artefact epochs skipped"
+    ]
+  },
+  {
+    "file": "white_noise_100hz.csv",
+    "source": "Hand-built: white noise, 100 Hz",
+    "fs": 100,
+    "channel": "",
+    "expected": "No stage: low confidence",
+    "filtered": false,
+    "status": 200,
+    "main_stage": "REM",
+    "confidence": 0.9254809617996216,
+    "stage_percent": {
+      "N1": 0.0,
+      "N2": 0.0,
+      "N3": 0.0,
+      "REM": 100.0,
+      "Wake": 0.0
+    },
+    "uncertain_percent": 0.0,
+    "steps": [
+      "band-pass 0.5-35 Hz",
+      "10 epochs of 30 s; 0 artefact epochs skipped"
+    ]
+  }
+]

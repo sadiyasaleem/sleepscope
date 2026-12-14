@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Result{% endblock %}
+{% block body %}
+<section class="card">
+  <p class="crumb"><a href="/">← Score another file</a> · {{ s.filename }} · {{ s.source }} · {{ s.duration }}</p>
+
+  <div class="headline">
+    <div>
+      <div class="kicker">Most of this recording is</div>
+      <div class="stage st-{{ s.main_stage }}">{{ s.main_stage }}</div>
+      <div class="sub">{{ s.stage_percent[s.main_stage] }}% of {{ s.n_scored }} scored epochs</div>
+    </div>
+    <div>
+      <div class="kicker">Confidence</div>
+      <div class="big">{{ '%.2f'|format(s.main_stage_confidence) }}</div>
+      <div class="sub">mean for {{ s.main_stage }} epochs · all epochs {{ '%.2f'|format(s.mean_confidence) }}</div>
+    </div>
+    <div>
+      <div class="kicker">Uncertain epochs</div>
+      <div class="big">{{ s.uncertain_percent }}%</div>
+      <div class="sub">confidence below 0.6 — check these by eye</div>
+    </div>
+  </div>
+
+  {% if s.short_context %}
+  <div class="warn">Fewer than 10 scored epochs: the model is using less context than it was trained with, so treat these labels with extra caution.</div>
+  {% endif %}
+
+  <h2>Predicted hypnogram</h2>
+  {{ hypnogram }}
+  <p class="legend"><span class="sw solid"></span>confident <span class="sw faint"></span>uncertain (&lt; 0.6) <span class="sw grey"></span>artefact, not scored</p>
+
+  <div class="dist">
+    {% for st in labels %}
+    <div class="bar"><span class="name">{{ st }}</span><span class="track"><span class="fill st-{{ st }}" style="width: {{ s.stage_percent[st] }}%"></span></span><span class="pct">{{ s.stage_percent[st] }}%</span></div>
+    {% endfor %}
+  </div>
+
+  <h2>Every epoch</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>#</th><th>Start</th><th>Stage</th><th>Confidence</th>{% for st in labels %}<th class="p">{{ st }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for e in r.epochs %}
+      {% if e.status == 'scored' %}
+      <tr class="{{ 'unc' if e.uncertain }}"><td>{{ e.index }}</td><td>{{ e.start }}</td>
+        <td><span class="pill st-{{ e.stage }}">{{ e.stage }}</span>{% if e.uncertain %} <span class="flag">uncertain</span>{% endif %}</td>
+        <td><span class="cbar"><span style="width: {{ (100*e.confidence)|round(0) }}%"></span></span> {{ '%.3f'|format(e.confidence) }}</td>
+        {% for st in labels %}<td class="p">{{ '%.3f'|format(e.probs[st]) }}</td>{% endfor %}</tr>
+      {% else %}
+      <tr class="art"><td>{{ e.index }}</td><td>{{ e.start }}</td><td colspan="{{ 2 + labels|length }}">artefact (flat or &gt; 400 µV) — not scored</td></tr>
+      {% endif %}
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="meta">Steps: {{ s.steps|join(' · ') }}{% if s.dropped_tail_sec %} · last {{ s.dropped_tail_sec }} s ignored (incomplete epoch){% endif %}. Time: preprocessing {{ s.preprocess_ms }} ms, model {{ s.model_ms }} ms on CPU.</p>
+</section>
+{% endblock %}

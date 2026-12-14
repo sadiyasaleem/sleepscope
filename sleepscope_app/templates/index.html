@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Upload{% endblock %}
+{% block body %}
+<section class="card">
+  <h1>Score an EEG recording</h1>
+  <p class="lead">Upload single-channel EEG (ideally Fpz-Cz). SleepScope cuts it into 30-second epochs and labels each one Wake, N1, N2, N3 or REM, with a confidence.</p>
+
+  {% if error %}
+  <div class="error" role="alert"><b>We couldn't score that file.</b> {{ error }}</div>
+  {% endif %}
+
+  <form action="/predict" method="post" enctype="multipart/form-data" class="form">
+    <label class="file">
+      <span class="lbl">EEG file</span>
+      <input type="file" name="eeg_file" accept=".csv,.txt,.npy,.edf">
+      <span class="hint">.edf (any sampling rate), or .csv / .txt / .npy with one value per sample in microvolts. At least 30 s; 5 min or more gives the model its full context.</span>
+    </label>
+    <div class="row">
+      <label><span class="lbl">Sampling rate (Hz)</span>
+        <input type="text" name="fs" value="100" inputmode="decimal">
+        <span class="hint">Ignored for .edf (read from the file). Other rates are resampled to 100 Hz.</span>
+      </label>
+      <label><span class="lbl">EDF channel (optional)</span>
+        <input type="text" name="channel" placeholder="EEG Fpz-Cz">
+        <span class="hint">Blank: Fpz-Cz if present, else the first EEG channel.</span>
+      </label>
+    </div>
+    <label class="check"><input type="checkbox" name="already_filtered" value="1">
+      The signal is already band-pass filtered 0.5–35 Hz (skip filtering)</label>
+    <button type="submit">Score recording</button>
+  </form>
+</section>
+{% endblock %}

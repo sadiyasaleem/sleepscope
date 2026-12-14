@@ -1,0 +1,27 @@
+{
+  "channel": "EEG Fpz-Cz",
+  "units": "microvolts",
+  "fs": 100,
+  "epoch_sec": 30,
+  "epoch_len": 3000,
+  "bandpass_hz": [
+    0.5,
+    35.0
+  ],
+  "filter_impl": "mne.filter.filter_data(fir_design=\"firwin\"), applied to the whole recording",
+  "scaler": {
+    "mean": 0.001987278461456299,
+    "std": 33.16776657104492,
+    "fitted_on": "train people only"
+  },
+  "clip_z": [
+    -10,
+    10
+  ],
+  "artefact_rules": {
+    "min_std_uv": 0.5,
+    "max_ptp_uv": 400.0,
+    "finite_only": true
+  },
+  "uncertain_below": 0.6
+}

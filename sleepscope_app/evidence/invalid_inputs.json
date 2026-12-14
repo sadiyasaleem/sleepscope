@@ -1,0 +1,82 @@
+[
+  {
+    "case": "No file selected",
+    "status": 400,
+    "message": "No file was selected. Choose a .csv, .txt, .npy or .edf file."
+  },
+  {
+    "case": "Wrong file type (.png)",
+    "status": 400,
+    "message": "\"photo.png\" is a .png. SleepScope accepts EEG as .csv, .txt, .npy or .edf."
+  },
+  {
+    "case": "Wrong file type (.docx)",
+    "status": 400,
+    "message": "\"report.docx\" is a .docx. SleepScope accepts EEG as .csv, .txt, .npy or .edf."
+  },
+  {
+    "case": "Empty .csv (0 bytes)",
+    "status": 400,
+    "message": "\"empty.csv\" is empty. Upload at least 30 seconds of EEG."
+  },
+  {
+    "case": "Blank .csv (only spaces/newlines)",
+    "status": 400,
+    "message": "\"blank.csv\" is empty. Upload at least 30 seconds of EEG."
+  },
+  {
+    "case": "Text that is not numbers",
+    "status": 400,
+    "message": "Line 2 of \"words.csv\" is \"hello\", which is not a number. Use one EEG value (microvolts) per line; the first column is used."
+  },
+  {
+    "case": "Too short (10 s)",
+    "status": 400,
+    "message": "The signal is 10.0 s long. SleepScope needs at least one full 30-second epoch (ideally 5 minutes or more)."
+  },
+  {
+    "case": "NaN values in the signal",
+    "status": 400,
+    "message": "The signal contains 3 missing or infinite values (NaN/inf). Fill or remove them first."
+  },
+  {
+    "case": "Values in volts, not microvolts",
+    "status": 400,
+    "message": "The values are tiny (all below 0.01). This looks like volts; SleepScope expects microvolts. Multiply by 1,000,000 and upload again."
+  },
+  {
+    "case": "Sampling rate is not a number",
+    "status": 400,
+    "message": "Sampling rate \"fast\" is not a number. Type a value in Hz, for example 100."
+  },
+  {
+    "case": "Implausible sampling rate (5 Hz)",
+    "status": 400,
+    "message": "Sampling rate 5 Hz is not plausible for EEG. Use a value between 50 and 2000 Hz."
+  },
+  {
+    "case": "Fake .edf (text renamed)",
+    "status": 400,
+    "message": "The .edf file could not be opened. It may be damaged or not a real EDF file."
+  },
+  {
+    "case": "Binary junk saved as .csv",
+    "status": 400,
+    "message": "\"junk.csv\" is not a text file. A .csv must contain one number per line."
+  },
+  {
+    "case": "Flat line (all zeros)",
+    "status": 400,
+    "message": "The signal is flat: every value is 0. The electrode may have been disconnected, so there is nothing to score."
+  },
+  {
+    "case": "Wrong .npy shape (3-D)",
+    "status": 400,
+    "message": "The .npy array has shape (2, 3, 4); expected one channel (n_samples,) or epochs (n_epochs, 3000)."
+  },
+  {
+    "case": "Upload larger than 50 MB",
+    "status": 413,
+    "message": "That file is larger than 50 MB. Upload one night at a time, or save it as .npy or .edf (smaller)."
+  }
+]

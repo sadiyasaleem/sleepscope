@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SleepScope · {% block title %}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a href="/" class="brand"><span class="dot"></span>SleepScope</a>
+      <span class="tag">Sleep-stage scoring from one EEG channel</span>
+    </div>
+  </header>
+  {% if card.data_source == 'synthetic' %}
+  <div class="synthetic"><div class="wrap">These weights were trained on <b>synthetic</b> data to check the pipeline. Re-export from the notebook with real Sleep-EDF data before reporting any result.</div></div>
+  {% endif %}
+  <main class="wrap">
+    {% block body %}{% endblock %}
+    <aside class="honest">
+      <h3>What this system is for</h3>
+      <p>{{ statement }}</p>
+    </aside>
+  </main>
+  <footer class="wrap foot">Deep Learning Applications (CMP020L016) · Project 36 · model: {{ card.trained_on }}</footer>
+</body>
+</html>

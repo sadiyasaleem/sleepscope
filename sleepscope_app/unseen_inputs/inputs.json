@@ -1,0 +1,34 @@
+[
+  {
+    "file": "alpha_eyes_closed_256hz.edf",
+    "source": "Hand-built: 10 Hz alpha, EDF 256 Hz, channel Fp1-A2",
+    "fs": 256,
+    "channel": "",
+    "expected": "Wake (relaxed, eyes closed)",
+    "filtered": false
+  },
+  {
+    "file": "slow_waves_200hz_unfiltered.csv",
+    "source": "Hand-built: 1 Hz waves + drift + 50 Hz hum, 200 Hz",
+    "fs": 200,
+    "channel": "",
+    "expected": "N3 (deep sleep)",
+    "filtered": false
+  },
+  {
+    "file": "theta_spindles_100hz.npy",
+    "source": "Hand-built: theta + 13 Hz spindles, 100 Hz",
+    "fs": 100,
+    "channel": "",
+    "expected": "N2 (spindles)",
+    "filtered": false
+  },
+  {
+    "file": "white_noise_100hz.csv",
+    "source": "Hand-built: white noise, 100 Hz",
+    "fs": 100,
+    "channel": "",
+    "expected": "No stage: low confidence",
+    "filtered": false
+  }
+]

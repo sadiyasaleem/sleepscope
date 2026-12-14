@@ -1,0 +1,18 @@
+{
+  "data_source": "synthetic",
+  "trained_on": "10 SYNTHETIC recordings (pipeline check only)",
+  "validation_people": 2,
+  "validation_kappa": 0.982,
+  "validation_accuracy": 0.987,
+  "validation_macro_f1": 0.978,
+  "validation_N1_f1": 0.954,
+  "intended_use": "Teaching and research demo of automatic sleep staging. Not a medical device.",
+  "exported_at": "2026-12-14 14:31",
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "torch": "2.15.0+cu132",
+    "sklearn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

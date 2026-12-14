@@ -1,0 +1,9 @@
+flask>=3.0
+torch>=2.2
+numpy>=1.26
+scipy>=1.11
+mne>=1.6
+# testing and evidence only
+pytest>=8.0
+playwright>=1.44
+edfio>=0.4

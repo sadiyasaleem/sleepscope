@@ -1,0 +1,98 @@
+{
+  "inputs": 3,
+  "worst_abs_diff": 4.990348816402701e-07,
+  "tolerance": 0.0005,
+  "passed": true,
+  "per_input": [
+    {
+      "file": "parity_1_subject04.csv",
+      "epochs": 10,
+      "max_abs_diff": 4.990348816402701e-07,
+      "identical_to_3dp": true,
+      "predicted_app": [
+        "Wake",
+        "Wake",
+        "Wake",
+        "Wake",
+        "Wake",
+        "Wake",
+        "Wake",
+        "Wake",
+        "N2",
+        "N2"
+      ],
+      "predicted_notebook": [
+        "Wake",
+        "Wake",
+        "Wake",
+        "Wake",
+        "Wake",
+        "Wake",
+        "Wake",
+        "Wake",
+        "N2",
+        "N2"
+      ]
+    },
+    {
+      "file": "parity_2_subject12.csv",
+      "epochs": 10,
+      "max_abs_diff": 4.877388775350808e-07,
+      "identical_to_3dp": true,
+      "predicted_app": [
+        "Wake",
+        "Wake",
+        "Wake",
+        "Wake",
+        "Wake",
+        "Wake",
+        "Wake",
+        "Wake",
+        "Wake",
+        "Wake"
+      ],
+      "predicted_notebook": [
+        "Wake",
+        "Wake",
+        "Wake",
+        "Wake",
+        "Wake",
+        "Wake",
+        "Wake",
+        "Wake",
+        "Wake",
+        "Wake"
+      ]
+    },
+    {
+      "file": "parity_3_subject04.csv",
+      "epochs": 10,
+      "max_abs_diff": 4.85713958719991e-07,
+      "identical_to_3dp": true,
+      "predicted_app": [
+        "N2",
+        "N2",
+        "N2",
+        "N3",
+        "N3",
+        "N3",
+        "N3",
+        "N3",
+        "N3",
+        "N3"
+      ],
+      "predicted_notebook": [
+        "N2",
+        "N2",
+        "N2",
+        "N3",
+        "N3",
+        "N3",
+        "N3",
+        "N3",
+        "N3",
+        "N3"
+      ]
+    }
+  ]
+}

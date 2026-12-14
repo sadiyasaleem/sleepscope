@@ -1,0 +1,25 @@
+{
+  "architecture": "SleepNet: 1D-CNN epoch encoder + BiLSTM over neighbouring epochs",
+  "width": 32,
+  "dropout": 0.3,
+  "use_lstm": true,
+  "hidden": 64,
+  "context_L": 10,
+  "n_classes": 5,
+  "run_name": "B  CNN+BiLSTM (main)",
+  "training_cfg": {
+    "L": 10,
+    "use_lstm": true,
+    "width": 32,
+    "dropout": 0.3,
+    "lr": 0.001,
+    "batch": 32,
+    "weights": true,
+    "smooth": 0.1,
+    "augment": true,
+    "epochs": 3,
+    "patience": 8
+  },
+  "n_parameters": 238469,
+  "torch_version": "2.15.0+cu132"
+}
