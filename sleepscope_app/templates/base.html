@@ -14,14 +14,16 @@
     </div>
   </header>
   {% if card.data_source == 'synthetic' %}
-  <div class="synthetic"><div class="wrap">These weights were trained on <b>synthetic</b> data to check the pipeline. Re-export from the notebook with real Sleep-EDF data before reporting any result.</div></div>
+  <div class="synthetic"><div class="wrap">This model was trained on <b>synthetic</b> data to check the pipeline. Its labels on real EEG are not reliable.</div></div>
   {% endif %}
   <main class="wrap">
     {% block body %}{% endblock %}
+    {% block honest %}
     <aside class="honest">
       <h3>What this system is for</h3>
       <p>{{ statement }}</p>
     </aside>
+    {% endblock %}
   </main>
   <footer class="wrap foot">Deep Learning Applications (CMP020L016) · Project 36 · model: {{ card.trained_on }}</footer>
 </body>

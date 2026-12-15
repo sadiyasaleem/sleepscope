@@ -22,6 +22,11 @@
     </div>
   </div>
 
+  <aside class="honest inline">
+    <h3>What this system is for</h3>
+    <p>{{ statement }}</p>
+  </aside>
+
   {% if s.short_context %}
   <div class="warn">Fewer than 10 scored epochs: the model is using less context than it was trained with, so treat these labels with extra caution.</div>
   {% endif %}
@@ -57,3 +62,4 @@
   <p class="meta">Steps: {{ s.steps|join(' · ') }}{% if s.dropped_tail_sec %} · last {{ s.dropped_tail_sec }} s ignored (incomplete epoch){% endif %}. Time: preprocessing {{ s.preprocess_ms }} ms, model {{ s.model_ms }} ms on CPU.</p>
 </section>
 {% endblock %}
+{% block honest %}{% endblock %}

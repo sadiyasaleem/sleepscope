@@ -250,9 +250,13 @@ class SleepScorer:
 
     def honest_statement(self) -> str:
         c = self.card
-        return (f'SleepScope is a student research prototype. It was trained on {c["trained_on"]} and reached '
-                f'Cohen\'s kappa {c["validation_kappa"]:.2f} on {c["validation_people"]} people it never saw in '
-                'training (human experts agree with each other at roughly 0.8). It is for learning about '
-                'automatic sleep staging. It is not a medical device and must not be used to diagnose a sleep '
-                f'disorder. Epochs with confidence below {self.uncertain_below:.1f} are flagged, and N1 is the '
-                'least reliable stage.')
+        if c['data_source'] == 'synthetic':
+            trained = (f'This model was trained on {c["trained_on"].split()[0]} synthetic recordings only, to check that the '
+                       'pipeline works, so its labels on real EEG are not reliable.')
+        else:
+            trained = (f'This model was trained on {c["trained_on"]}, and reached Cohen\'s kappa '
+                       f'{c["validation_kappa"]:.2f} on {c["validation_people"]} validation people.')
+        return ('SleepScope is a student prototype for learning about automatic sleep staging. ' + trained +
+                ' It is not a medical device and must not be used to diagnose a sleep disorder. Epochs with '
+                f'confidence below {self.uncertain_below:.1f} are flagged, but a high confidence does not prove '
+                'that a label is right, or that the input is sleep EEG at all.')

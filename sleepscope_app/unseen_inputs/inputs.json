@@ -1,5 +1,29 @@
 [
   {
+    "file": "real_n3_fz_100hz.npy",
+    "source": "REAL EEG: YASA example night, channel Fz, epochs 209-218",
+    "fs": 100,
+    "channel": "",
+    "expected": "N3 (published label)",
+    "filtered": false
+  },
+  {
+    "file": "real_n2_fz_100hz.npy",
+    "source": "REAL EEG: YASA example night, channel Fz, epochs 596-605",
+    "fs": 100,
+    "channel": "",
+    "expected": "N2 (published label)",
+    "filtered": false
+  },
+  {
+    "file": "real_rem_fz_100hz.npy",
+    "source": "REAL EEG: YASA example night, channel Fz, epochs 543-552",
+    "fs": 100,
+    "channel": "",
+    "expected": "REM (published label)",
+    "filtered": false
+  },
+  {
     "file": "alpha_eyes_closed_256hz.edf",
     "source": "Hand-built: 10 Hz alpha, EDF 256 Hz, channel Fp1-A2",
     "fs": 256,

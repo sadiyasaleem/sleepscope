@@ -4,8 +4,11 @@ A Flask web app that runs the SleepScope model (1D-CNN + BiLSTM, trained in the
 Colab notebook) on a laptop CPU. Upload single-channel EEG; get a stage
 (Wake, N1, N2, N3, REM) and a confidence for every 30-second epoch.
 
-**Not a medical device.** A student research prototype for learning about
-automatic sleep staging.
+**Not a medical device.** A student prototype for learning about automatic sleep staging.
+
+**The model in this repository was trained on synthetic data**, to check that the pipeline
+works. On one real night it reaches a Cohen's kappa of only 0.28 (`evidence/real_night.md`),
+so its labels on real EEG are not reliable.
 
 ## Folder layout
 
@@ -30,22 +33,12 @@ sleepscope_app/
 
 ## 1. Export from Colab (once)
 
-1. Paste `notebook/section10_export_cell.py` as the last cell of the notebook and run it.
+1. Open `notebook/SleepScope_Notebook.ipynb` in Colab (GPU runtime) and choose Runtime > Run all.
+   The last cell (section 10) is the export cell.
 2. It writes `sleepscope_export/` and downloads `sleepscope_export.zip`.
 3. Unzip it into `sleepscope_app/artefacts/`.
 
-## 2. Install (Python 3.10 or newer)
-
-macOS / Linux:
-
-```bash
-cd sleepscope_app
-python3 -m venv .venv
-source .venv/bin/activate
-pip install --upgrade pip
-pip install torch --index-url https://download.pytorch.org/whl/cpu
-pip install -r requirements.txt
-```
+## 2. Install (Python 3.12 or newer)
 
 Windows (PowerShell):
 
@@ -54,6 +47,17 @@ cd sleepscope_app
 py -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements.txt
+```
+
+macOS / Linux:
+
+```bash
+cd sleepscope_app
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
 pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt
 ```
@@ -69,7 +73,7 @@ Open <http://127.0.0.1:5000> in a browser. To try it, upload
 
 Check that it is up: `curl http://127.0.0.1:5000/health`
 
-JSON API: `curl -F "eeg_file=@artefacts/parity/parity_1_subject04.csv" -F "fs=100" -F "already_filtered=1" http://127.0.0.1:5000/api/predict`
+JSON API (in Windows PowerShell type `curl.exe` instead of `curl`): `curl -F "eeg_file=@artefacts/parity/parity_1_subject04.csv" -F "fs=100" -F "already_filtered=1" http://127.0.0.1:5000/api/predict`
 
 ## 4. Produce the testing evidence
 
@@ -79,6 +83,7 @@ Run from `sleepscope_app/` with the app stopped (the tests start their own copy)
 python tests/parity_check.py                       # notebook vs app, 3 inputs, 3 decimal places
 python tools/make_demo_unseen_inputs.py            # 4 hand-built signals (keeps your own entries)
 python tests/unseen_inputs.py                      # scores everything listed in unseen_inputs/inputs.json
+python tests/real_night.py                         # one real night vs its published hypnogram
 python tests/test_invalid_inputs.py                # 16 bad inputs -> message, never a crash
 python -m pytest tests/test_invalid_inputs.py -v   # same checks as unit tests
 python tests/time_inference.py                     # CPU time for one prediction
@@ -88,9 +93,13 @@ python tools/take_screenshots.py                   # input, result and error scr
 
 Every script writes a Markdown table to `evidence/` that can be pasted into the report.
 
-### Unseen inputs from another database
+### Real unseen inputs
 
-Real EEG that the model never saw, from a different study and lab:
+`real_*` in `unseen_inputs/` come from the example night in YASA v0.6.3 (R. Vallat, BSD 3-Clause,
+<https://github.com/raphaelvallat/yasa/tree/v0.6.3/notebooks>), channel Fz, 100 Hz, with its published
+hypnogram. `tools/make_real_unseen_inputs.py` shows how the segments were cut.
+
+More recordings can be added from other databases:
 
 * CAP Sleep Database (PhysioNet, `capslpdb`): healthy controls `n1.edf` to `n5.edf`.
   Channel `Fp2-F4` (closest to Fpz-Cz), 512 Hz. Cut a 5-30 minute piece with a known

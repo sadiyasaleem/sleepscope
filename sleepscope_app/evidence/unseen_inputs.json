@@ -1,5 +1,74 @@
 [
   {
+    "file": "real_n3_fz_100hz.npy",
+    "source": "REAL EEG: YASA example night, channel Fz, epochs 209-218",
+    "fs": 100,
+    "channel": "",
+    "expected": "N3 (published label)",
+    "filtered": false,
+    "status": 200,
+    "main_stage": "N3",
+    "confidence": 0.7352773348490397,
+    "stage_percent": {
+      "N1": 0.0,
+      "N2": 0.0,
+      "N3": 100.0,
+      "REM": 0.0,
+      "Wake": 0.0
+    },
+    "uncertain_percent": 0.0,
+    "steps": [
+      "band-pass 0.5-35 Hz",
+      "10 epochs of 30 s; 4 artefact epochs skipped"
+    ]
+  },
+  {
+    "file": "real_n2_fz_100hz.npy",
+    "source": "REAL EEG: YASA example night, channel Fz, epochs 596-605",
+    "fs": 100,
+    "channel": "",
+    "expected": "N2 (published label)",
+    "filtered": false,
+    "status": 200,
+    "main_stage": "REM",
+    "confidence": 0.8530252244737413,
+    "stage_percent": {
+      "N1": 0.0,
+      "N2": 0.0,
+      "N3": 0.0,
+      "REM": 100.0,
+      "Wake": 0.0
+    },
+    "uncertain_percent": 0.0,
+    "steps": [
+      "band-pass 0.5-35 Hz",
+      "10 epochs of 30 s; 1 artefact epochs skipped"
+    ]
+  },
+  {
+    "file": "real_rem_fz_100hz.npy",
+    "source": "REAL EEG: YASA example night, channel Fz, epochs 543-552",
+    "fs": 100,
+    "channel": "",
+    "expected": "REM (published label)",
+    "filtered": false,
+    "status": 200,
+    "main_stage": "REM",
+    "confidence": 0.7225570049550798,
+    "stage_percent": {
+      "N1": 10.0,
+      "N2": 0.0,
+      "N3": 0.0,
+      "REM": 90.0,
+      "Wake": 0.0
+    },
+    "uncertain_percent": 30.0,
+    "steps": [
+      "band-pass 0.5-35 Hz",
+      "10 epochs of 30 s; 0 artefact epochs skipped"
+    ]
+  },
+  {
     "file": "alpha_eyes_closed_256hz.edf",
     "source": "Hand-built: 10 Hz alpha, EDF 256 Hz, channel Fp1-A2",
     "fs": 256,
